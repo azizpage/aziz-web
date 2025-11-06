@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abdul Aziz Febriansyah | Futuristic Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      font-family: 'Orbitron', sans-serif;
+      color: white;
+      background-color: #000;
+    }
+
+    #particles-js {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      top: 0;
+      left: 0;
+    }
+
+    .page {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: all 1s ease-in-out;
+      opacity: 0;
+      transform: scale(0.95) translateY(40px);
+      z-index: 1;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    .active-page {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      z-index: 2;
+    }
+
+    .hidden-page { pointer-events: none; }
+
+    .title {
+      text-shadow: 0 0 15px #00ffff, 0 0 25px #00ffffaa;
+      letter-spacing: 2px;
+    }
+
+    .glow {
+      color: #00ffff;
+      text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffffaa;
+      animation: pulse 2.5s infinite alternate;
+    }
+
+    @keyframes pulse {
+      from { text-shadow: 0 0 10px #00ffff; }
+      to { text-shadow: 0 0 25px #00ffff, 0 0 40px #00ffffaa; }
+    }
+
+    /* Tombol futuristik sejajar & proporsional */
+    .btn {
+      border: 2px solid #00ffff;
+      border-radius: 9999px;
+      width: 16rem;
+      height: 3.8rem;
+      margin: 0.6rem 0;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: #00ffff;
+      letter-spacing: 1px;
+      background: rgba(0, 255, 255, 0.05);
+      backdrop-filter: blur(6px);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.7rem;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s ease;
+    }
+
+    .btn img {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      filter: drop-shadow(0 0 6px #00ffff88);
+      transition: transform 0.3s ease;
+    }
+
+    .btn:hover img { transform: scale(1.15); }
+
+    .btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, #00ffff, transparent);
+      transition: all 0.5s;
+    }
+
+    .btn:hover::before { left: 100%; }
+
+    .btn:hover {
+      color: black;
+      background-color: #00ffff;
+      box-shadow: 0 0 25px #00ffff;
+      transform: scale(1.05);
+    }
+
+    .card {
+      background: rgba(0, 255, 255, 0.08);
+      border: 1px solid #00ffff55;
+      border-radius: 1rem;
+      box-shadow: 0 0 25px #00ffff22;
+      backdrop-filter: blur(10px);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      padding: 1.5rem;
+    }
+
+    .card:hover {
+      transform: translateY(-5px) scale(1.03);
+      box-shadow: 0 0 40px #00ffff66;
+    }
+
+    footer {
+      position: absolute;
+      bottom: 15px;
+      color: #888;
+      font-size: 0.85rem;
+      z-index: 3;
+      text-align: center;
+      width: 100%;
+    }
+
+    /* Tambahan agar tombol “Kembali” tidak menempel footer */
+    .btn-container {
+      margin-bottom: 4rem;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="particles-js"></div>
+
+  <!-- 🌐 HALAMAN UTAMA -->
+  <section id="linktree" class="page active-page">
+    <div class="text-center mb-10">
+      <h1 class="text-5xl md:text-6xl font-bold title mb-4">Abdul Aziz Febriansyah</h1>
+      <p class="text-gray-400 text-lg glow">Selamat datang di portal tree</p>
+    </div>
+
+    <!-- Tombol-tombol utama -->
+    <div class="flex flex-col items-center z-10">
+      <a href="https://www.instagram.com/jis.shesh_/"
+         onclick="openExternal(event,'https://www.instagram.com/jis.shesh_/')"
+         target="_blank" rel="noopener noreferrer"
+         class="btn">
+         <img src="images.jpeg" alt="Instagram Icon"> INSTAGRAM
+      </a>
+
+      <a href="https://open.spotify.com/user/31jcgpx32ve5zhz32qxtganu7mwq"
+         onclick="openExternal(event,'https://open.spotify.com/user/31jcgpx32ve5zhz32qxtganu7mwq')"
+         target="_blank" rel="noopener noreferrer"
+         class="btn">
+         <img src="images.png" alt="Spotify Icon"> SPOTIFY
+      </a>
+
+      <a href="#" onclick="showPortfolio()" class="btn">
+         <img src="images(1).png" alt="Portofolio Icon"> PORTOFOLIO
+      </a>
+    </div>
+
+    <footer>© 2025 | Desain di oleh Abdul Aziz Febriansyah</footer>
+  </section>
+
+  <!-- ⚙️ HALAMAN PORTOFOLIO -->
+  <section id="portfolio" class="page hidden-page">
+    <div class="text-center mb-10">
+      <h1 class="text-5xl md:text-6xl font-bold title mb-3">Portofolio</h1>
+      <p class="text-gray-400 text-lg">Profil Profesional & Keahlian</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto z-10">
+      <div class="card">
+        <h2 class="text-2xl font-semibold text-cyan-400 mb-3">🤖 Robotika</h2>
+        <p class="text-gray-300 text-sm md:text-base">Merancang dan memprogram sistem robotika cerdas untuk industri & edukasi.</p>
+      </div>
+      <div class="card">
+        <h2 class="text-2xl font-semibold text-cyan-400 mb-3">🌐 Jaringan</h2>
+        <p class="text-gray-300 text-sm md:text-base">Konfigurasi, VLAN, routing, dan troubleshooting sistem LAN & WLAN modern.</p>
+      </div>
+      <div class="card">
+        <h2 class="text-2xl font-semibold text-cyan-400 mb-3">🛠️ Service</h2>
+        <p class="text-gray-300 text-sm md:text-base">Perawatan dan perbaikan perangkat komputer, mikrokontroler, dan sistem elektronik.</p>
+      </div>
+    </div>
+
+    <div class="btn-container text-center">
+      <a href="#" onclick="showLinktree()" class="btn">⬅ Kembali</a>
+    </div>
+
+    <footer>© 2025 | Desain di oleh Abdul Aziz Febriansyah</footer>
+  </section>
+
+  <script>
+    function openExternal(e, url) {
+      e.preventDefault();
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    const linktree = document.getElementById('linktree');
+    const portfolio = document.getElementById('portfolio');
+
+    function showPortfolio() {
+      linktree.classList.remove('active-page');
+      linktree.classList.add('hidden-page');
+      portfolio.classList.remove('hidden-page');
+      portfolio.classList.add('active-page');
+    }
+
+    function showLinktree() {
+      portfolio.classList.remove('active-page');
+      portfolio.classList.add('hidden-page');
+      linktree.classList.remove('hidden-page');
+      linktree.classList.add('active-page');
+    }
+
+    particlesJS("particles-js", {
+      particles: {
+        number: { value: 80 },
+        color: { value: "#00ffff" },
+        shape: { type: "circle" },
+        opacity: { value: 0.5 },
+        size: { value: 3 },
+        line_linked: {
+          enable: true,
+          distance: 150,
+          color: "#00ffff",
+          opacity: 0.25,
+          width: 1
+        },
+        move: { enable: true, speed: 1.2 }
+      },
+      interactivity: {
+        events: { onhover: { enable: true, mode: "repulse" } },
+        modes: { repulse: { distance: 100 } }
+      },
+      retina_detect: true
+    });
+  </script>
+</body>
+</html>
